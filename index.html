@@ -147,6 +147,11 @@
             <input type="text" id="rekJabatan" class="input" maxlength="100" placeholder="Contoh: Kepala Departemen Produksi" autocomplete="off">
             <p class="err" id="err-rekJabatan"></p>
           </div>
+          <div>
+            <label class="label" for="rekManager">Nama Manager <span class="text-red-500">*</span></label>
+            <input type="text" id="rekManager" class="input" maxlength="100" placeholder="Nama lengkap manager" autocomplete="off">
+            <p class="err" id="err-rekManager"></p>
+          </div>
         </div>
       </section>
 
@@ -191,7 +196,7 @@
 <script>
 (function () {
   const $ = function (id) { return document.getElementById(id); };
-  const FIELDS = ['tanggalMelamar','nama','ktp','alamat','telepon','pengalaman','perusahaan','rekNama','rekIdCard','rekJabatan','persetujuan'];
+  const FIELDS = ['tanggalMelamar','nama','ktp','alamat','telepon','pengalaman','perusahaan','rekNama','rekIdCard','rekJabatan','rekManager','persetujuan'];
 
   // Tanggal minimal = hari ini (waktu perangkat)
   (function () {
@@ -322,6 +327,7 @@
       rekNama: $('rekNama').value.trim(),
       rekIdCard: $('rekIdCard').value.trim(),
       rekJabatan: $('rekJabatan').value.trim(),
+      rekManager: $('rekManager').value.trim(),
       persetujuan: $('persetujuan').checked
     };
   }
@@ -364,6 +370,9 @@
 
   if (!d.rekJabatan || d.rekJabatan.length < 2)
     e.rekJabatan = 'Jabatan wajib diisi.';
+
+  if (!d.rekManager || d.rekManager.length < 3)
+    e.rekManager = 'Nama Manager wajib diisi (minimal 3 karakter).';
 
   if (!d.persetujuan)
     e.persetujuan = 'Anda harus mencentang pernyataan ini untuk melanjutkan.';
