@@ -300,6 +300,10 @@
             <label for="rRekJab" class="mb-1.5 block text-sm font-medium text-gray-700">Jabatan Perekomendasi</label>
             <input id="rRekJab" type="text" maxlength="100" autocomplete="off" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100">
           </div>
+           <div>
+            <label for="rRekManager" class="mb-1.5 block text-sm font-medium text-gray-700">Nama Manager</label>
+            <input id="rRekManager" type="text" maxlength="100" autocomplete="off" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100">
+          </div>
           <div id="rErr" class="hidden rounded-xl bg-red-50 p-3 text-sm font-medium text-red-700"></div>
           <div class="flex gap-3 pt-1">
             <button data-close="modalRek" class="flex-1 rounded-xl border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">Batal</button>
@@ -379,6 +383,7 @@
     { k: 'rekNama', label: 'Nama Perekomendasi' },
     { k: 'rekIdCard', label: 'ID Card Perekomendasi' },
     { k: 'rekJabatan', label: 'Jabatan Perekomendasi' },
+    { k: 'rekManager', label: 'Nama Manager' },
     { k: 'persetujuan', label: 'Persetujuan' },
     { k: 'statusBg', label: 'Status Background Check', badge: true },
     { k: 'statusBpjs', label: 'Hubungan BPJS Kesehatan', wrap: 'mid' },
@@ -746,20 +751,22 @@
       $('rRekNama').value = editingRek.rekNama || '';
       $('rRekId').value = editingRek.rekIdCard || '';
       $('rRekJab').value = editingRek.rekJabatan || '';
+      $('rRekManager').value = editingRek.rekManager || '';
       $('rErr').classList.add('hidden');
       openM('modalRek');
     });
     $('rSave').addEventListener('click', async function () {
       if (!editingRek) return;
-      const nama = $('rRekNama').value.trim(), idc = $('rRekId').value.trim(), jab = $('rRekJab').value.trim();
+      const nama = $('rRekNama').value.trim(), idc = $('rRekId').value.trim(), jab = $('rRekJab').value.trim(), mgr = $('rRekManager').value.trim();
       const showErr = function (t) { $('rErr').textContent = t; $('rErr').classList.remove('hidden'); };
       if (nama.length < 3) return showErr('Nama perekomendasi wajib diisi (minimal 3 karakter).');
       if (!/^\d{1,20}$/.test(idc)) return showErr('ID Card perekomendasi harus berupa angka.');
       if (jab.length < 2) return showErr('Jabatan perekomendasi wajib diisi.');
+      if (mgr.length < 3) return showErr('Nama Manager wajib diisi (minimal 3 karakter).');
 
       const btn = $('rSave'), target = editingRek;
       btn.disabled = true; btn.textContent = 'Menyimpan...';
-      const res = await Api.call('updateRek', { token: TOKEN, id: target.id, data: { rekNama: nama, rekIdCard: idc, rekJabatan: jab } });
+      const res = await Api.call('updateRek', { token: TOKEN, id: target.id, data: { rekNama: nama, rekIdCard: idc, rekJabatan: jab, rekManager: mgr } });
       btn.disabled = false; btn.textContent = 'Simpan';
       if (res && res.success) {
         Object.assign(target, res.data);
