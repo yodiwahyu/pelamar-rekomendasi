@@ -620,10 +620,7 @@
       }
     });
     if (IS_ADMIN) {
-            tds += '<td class="sticky right-0 z-10 bg-white group-hover:bg-brand-50 px-3 py-3 align-top shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.1)]"><div class="flex flex-col gap-1.5">' +
-        (IS_ADMIN ? '<button data-id="' + esc(r.id) + '" class="btn-edit whitespace-nowrap rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Cek / Ubah</button>' : '') +
-        '<button data-id="' + esc(r.id) + '" class="btn-rek whitespace-nowrap rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50">Edit Perekomendasi</button>' +
-        '</div></td>';
+    headHTML += '<th class="sticky right-0 z-20 bg-brand-800 px-3 py-3 shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.15)]">Aksi</th>';
     }
     headHTML += '</tr>';
     $('tHead').innerHTML = headHTML;
@@ -646,7 +643,10 @@
       }).join('');
 
       if (IS_ADMIN) {
-        tds += '<td class="sticky right-0 z-10 bg-white group-hover:bg-brand-50 px-3 py-3 align-top shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.1)]"><button data-id="' + esc(r.id) + '" class="btn-edit rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Cek / Ubah</button></td>';
+              tds += '<td class="sticky right-0 z-10 bg-white group-hover:bg-brand-50 px-3 py-3 align-top shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.1)]"><div class="flex flex-col gap-1.5">' +
+        (IS_ADMIN ? '<button data-id="' + esc(r.id) + '" class="btn-edit whitespace-nowrap rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Cek / Ubah</button>' : '') +
+        '<button data-id="' + esc(r.id) + '" class="btn-rek whitespace-nowrap rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50">Edit Perekomendasi</button>' +
+        '</div></td>';
       }
 
       return '<tr class="group hover:bg-brand-50/50">' + tds + '</tr>';
